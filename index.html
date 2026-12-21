@@ -1037,6 +1037,57 @@
     .kwshop-totalnote { font-size: 12px; color: #64748b; text-align: right; margin-bottom: 14px; }
     .kwshop-buy { display: block; width: 100%; text-align: center; background: #22c55e; color: #fff; font-size: 16px; font-weight: 700; padding: 15px 16px; border-radius: 12px; text-decoration: none; }
     .kwshop-buy:hover { background: #16a34a; }
+
+    /* =========================================================
+       BABY & GEAR — section landing (owner picture, 2026-12-21).
+       Pastel wash, title row + Powered pill, frosted Featured
+       Partner banner, three big frosted umbrella boxes, more
+       boxes below. Locked light theme, no divider lines.
+       ========================================================= */
+    .kwbaby-wrap { margin: -20px; padding: 22px 20px 32px; border-radius: 28px;
+      background:
+        radial-gradient(560px 340px at 6% -4%, rgba(147,197,253,0.50), rgba(147,197,253,0) 62%),
+        radial-gradient(640px 360px at 92% -6%, rgba(253,224,171,0.62), rgba(253,224,171,0) 62%),
+        radial-gradient(520px 380px at 50% -12%, rgba(251,207,217,0.38), rgba(251,207,217,0) 60%),
+        radial-gradient(760px 480px at 103% 108%, rgba(167,243,208,0.55), rgba(167,243,208,0) 62%),
+        radial-gradient(520px 380px at -6% 106%, rgba(167,243,208,0.30), rgba(167,243,208,0) 60%),
+        linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+      animation: kwbabyIn 0.6s ease both; }
+    @media (min-width: 640px) { .kwbaby-wrap { margin: -28px; padding: 26px 28px 38px; } }
+    @keyframes kwbabyIn { from { opacity: 0.3; } to { opacity: 1; } }
+    .kwbaby-titlerow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 16px; }
+    .kwbaby-title { font-size: 30px; font-weight: 800; color: #111827; letter-spacing: -0.02em; line-height: 1.1; }
+    .kwbaby-pill { background: rgba(229,231,235,0.92); color: #374151; font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+    .kwbaby-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      background: rgba(255,255,255,0.55); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border-radius: 18px; box-shadow: 0 8px 24px rgba(100,116,139,0.10), inset 0 1px 0 rgba(255,255,255,0.85);
+      padding: 20px 22px; margin-bottom: 20px; }
+    .kwbaby-banner-txt { font-size: 19px; font-weight: 600; color: #111827; line-height: 1.3; }
+    .kwbaby-explore { flex: none; background: #ffffff; border: none; box-shadow: 0 4px 14px rgba(100,116,139,0.20);
+      color: #111827; font-size: 14px; font-weight: 600; padding: 9px 20px; border-radius: 999px; cursor: pointer; font-family: inherit;
+      transition: transform 0.18s cubic-bezier(0.22,1,0.36,1); }
+    .kwbaby-explore:active { transform: scale(0.95); }
+    .kwbaby-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 720px) { .kwbaby-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+    .kwbaby-card { text-align: left; background: rgba(255,255,255,0.85); backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: none; border-radius: 22px; box-shadow: 0 10px 26px rgba(100,116,139,0.13), inset 0 1px 0 rgba(255,255,255,0.9);
+      padding: 20px 20px 16px; display: flex; flex-direction: column; min-height: 320px; cursor: pointer; font-family: inherit; width: 100%;
+      transition: transform 0.24s cubic-bezier(0.22,1,0.36,1), box-shadow 0.24s ease; }
+    .kwbaby-card:hover { box-shadow: 0 14px 32px rgba(100,116,139,0.18), inset 0 1px 0 rgba(255,255,255,0.9); }
+    .kwbaby-card:active { transform: scale(0.985); }
+    .kwbaby-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .kwbaby-card-name { font-size: 23px; font-weight: 700; color: #111827; line-height: 1.18; letter-spacing: -0.01em; }
+    .kwbaby-card-icon { flex: none; color: #111111; line-height: 0; }
+    .kwbaby-card-icon svg { width: 27px; height: 27px; }
+    .kwbaby-card-photo { flex: 1; display: flex; align-items: center; justify-content: center; margin: 14px 0 12px; min-height: 0; }
+    .kwbaby-card-photo img { max-width: 100%; max-height: 205px; object-fit: contain; display: block; }
+    .kwbaby-card-photo.cover { margin-left: -6px; margin-right: -6px; }
+    .kwbaby-card-photo.cover img { width: 100%; height: 195px; max-height: 195px; object-fit: cover; border-radius: 14px; }
+    .kwbaby-card-foot { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #1F2937; }
+    .kwbaby-card-foot svg { width: 15px; height: 15px; flex: none; }
+    /* Baby product grid — clean cards: photo, 1-line name, slate price */
+    .kwbaby-pname { font-size: 14.5px; font-weight: 600; color: #1F2937; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .kwbaby-pprice { font-size: 16px; font-weight: 700; color: #475569; margin-top: 3px; }
     .kwshop-call { display: block; width: 100%; text-align: center; background: #f8fafc; color: #0f172a; font-size: 15px; font-weight: 700; padding: 13px 16px; border: 1px solid rgba(15,23,42,0.14); border-radius: 12px; text-decoration: none; margin-top: 10px; }
     .kwshop-call:hover { background: #eef2f7; }
     .kwshop-secure { font-size: 12.5px; color: #64748b; text-align: center; margin-top: 12px; }
@@ -9348,6 +9399,161 @@ const KW_TOOLS = {
     }
 
     // ---------------------------------------------------------
+    // BABY & GEAR — section landing built to the owner's
+    // picture (2026-12-21): pastel wash, "Baby & Gear" title +
+    // "Powered by Kosher Shop" pill, Featured Partner banner,
+    // three big frosted umbrella boxes + more boxes below.
+    // Products are the section's existing baby items (the
+    // Kosher Shop baby clothing set, flat $10.00) — categories
+    // without their own products show those same baby items,
+    // per the owner's rule. No invented products or prices.
+    // ---------------------------------------------------------
+    const KWBABY_ICONS = {
+      bottle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 3.4c0-1 .8-1.9 1.8-1.9s1.8.9 1.8 1.9c0 .6-.3 1.1-.6 1.5h-2.4c-.3-.4-.6-.9-.6-1.5Z"/><path d="M9.3 6.3h5.4"/><path d="M10 6.3v12.9A1.7 1.7 0 0 0 11.7 20.9h.6a1.7 1.7 0 0 0 1.7-1.7V6.3"/><path d="M10 12.6h4"/></svg>',
+      stroller: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5h14.6l-1.5 4.6a3.4 3.4 0 0 1-3.2 2.4H9.2a3.4 3.4 0 0 1-3.2-2.4L4.5 10.5Z"/><path d="M6.4 10.5a5.8 5.8 0 0 1 5.5-5.8c.9 0 1.7.2 2.4.5"/><path d="M9.9 17.5 8.7 19M14.6 17.5l1.7 1.5"/><circle cx="8.4" cy="20.3" r="1.5"/><circle cx="16.6" cy="20.3" r="1.5"/></svg>',
+      crib: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5V21M20 3.5V21"/><path d="M4 9h16"/><path d="M4 17.5h16"/><path d="M7.8 9v8.5M12 9v8.5M16.2 9v8.5"/></svg>',
+      cap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 15.2a7.4 7.4 0 0 1 14.4 0"/><path d="M2.8 15.2h18.4"/><path d="M12 7.8V5.6"/><circle cx="12" cy="4.3" r="1.2"/></svg>',
+      shirt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4.3 3.7 7.1l1.7 3.4 2.4-1.2v10.2h8.4V9.3l2.4 1.2 1.7-3.4-4.8-2.8a3.6 3.6 0 0 1-7 0Z"/></svg>',
+      sock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 3h4.6v7c0 .6.2 1.2.6 1.6l2 2.4a3.2 3.2 0 1 1-4.6 4.2l-2.8-2.2a3.2 3.2 0 0 1-1.3-2.6V4.7A1.7 1.7 0 0 1 10.2 3Z"/><path d="M8.7 8.4h6.1"/></svg>',
+      bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l-1.1 12.1a1.8 1.8 0 0 1-1.8 1.7H8.4a1.8 1.8 0 0 1-1.8-1.7L5.5 8Z"/><path d="M8.8 10.6V6.9a3.2 3.2 0 0 1 6.4 0v3.7"/></svg>'
+    };
+    /* list: indices into KWSHOP_ITEMS.clothing; null = all of them */
+    const KWBABY_CATS = [
+      { key: 'essentials', name: 'Everyday Essentials', icon: 'bottle', img: 'assets/baby/essentials.jpg', cover: false, list: null },
+      { key: 'travel', name: 'Travel & Mobility', icon: 'stroller', img: 'assets/baby/travel.jpg', cover: false, list: null },
+      { key: 'nursery', name: 'Nursery & Living', icon: 'crib', img: 'assets/baby/nursery.jpg', cover: true, list: null },
+      { key: 'hats', name: 'Hats & Bonnets', icon: 'cap', img: 'assets/kosher-shop/clothing-1.webp', cover: false, list: [0, 1, 2, 3] },
+      { key: 'clothing', name: 'Baby Clothing', icon: 'shirt', img: 'assets/kosher-shop/clothing-5.webp', cover: false, list: null },
+      { key: 'socks', name: 'Mittens, Socks & Knee Pads', icon: 'sock', img: 'assets/kosher-shop/clothing-6.webp', cover: false, list: [5, 6, 7] }
+    ];
+    let kwBabyState = { cat: null, list: [], idx: -1, qty: 1 };
+
+    function kwBabyCat(key) { return KWBABY_CATS.find(c => c.key === key); }
+    function kwBabyList(cat) {
+      const items = KWSHOP_ITEMS.clothing || [];
+      if (!cat || !cat.list) return items.map((p, idx) => idx);
+      return cat.list.filter(i => items[i]);
+    }
+    function kwBabyShowStarcat() {
+      switchMainView('starcat');
+      document.body.classList.add('kwfs-tint');
+      document.body.style.setProperty('--kwfs-tint', '#FBEFF2');
+      try { document.getElementById('view-starcat').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* scroll is cosmetic */ }
+    }
+    function kwBabyCardHtml(cat) {
+      return `
+        <button type="button" class="kwbaby-card" onclick="kwBabyOpenCat('${cat.key}')" aria-label="${kwfsEsc(cat.name)}">
+          <span class="kwbaby-card-top">
+            <span class="kwbaby-card-name">${kwfsEsc(cat.name)}</span>
+            <span class="kwbaby-card-icon" aria-hidden="true">${KWBABY_ICONS[cat.icon] || ''}</span>
+          </span>
+          <span class="kwbaby-card-photo${cat.cover ? ' cover' : ''}"><img src="${kwfsEsc(cat.img)}" alt="${kwfsEsc(cat.name)}" loading="lazy"></span>
+          <span class="kwbaby-card-foot">${KWBABY_ICONS.bag}<span>Kosher Shop</span></span>
+        </button>`;
+    }
+    function kwBabyOpen() {
+      const root = document.getElementById('kwfsViewRoot');
+      if (!root) return;
+      kwBabyState = { cat: null, list: [], idx: -1, qty: 1 };
+      root.innerHTML = `
+        <div class="kwbaby-wrap">
+          <button type="button" class="kwshop-back" onclick="switchMainView('home5')">${KWFS_BACK_SVG}<span>Back to Home</span></button>
+          <div class="kwbaby-titlerow"><h2 class="kwbaby-title">Baby &amp; Gear</h2><span class="kwbaby-pill">Powered by Kosher Shop</span></div>
+          <div class="kwbaby-banner"><span class="kwbaby-banner-txt">Featured Partner &middot; Discover Seasonal Essentials</span><button type="button" class="kwbaby-explore" onclick="kwOpenSearch()">Explore</button></div>
+          <div class="kwbaby-grid">${KWBABY_CATS.map(kwBabyCardHtml).join('')}</div>
+        </div>`;
+      kwBabyShowStarcat();
+      document.body.classList.remove('kw-nodock');
+    }
+    function kwBabyProdCardHtml(idx) {
+      const p = (KWSHOP_ITEMS.clothing || [])[idx];
+      if (!p) return '';
+      return `
+          <article class="kwfs-item${kwBabyState.idx === idx ? ' active' : ''}" data-kwbaby-card="${idx}" role="button" tabindex="0" aria-label="${kwfsEsc(p.name)}" onclick="kwBabySelect(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kwBabySelect(${idx});}">
+            <div class="kwfs-item-imgwrap"><img class="kwfs-item-img" src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}" loading="lazy"></div>
+            <h4 class="kwbaby-pname">${kwfsEsc(p.name)}</h4>
+            <p class="kwbaby-pprice">$10.00</p>
+          </article>`;
+    }
+    function kwBabyDetailHtml(idx) {
+      const cat = kwBabyCat(kwBabyState.cat);
+      const p = (KWSHOP_ITEMS.clothing || [])[idx];
+      if (!p) return '';
+      return `
+            <div class="kwshop-mainimg"><img src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}"></div>
+            <div class="kwshop-thumbs"><div class="kwshop-thumb"><img src="${kwfsEsc(p.img)}" alt="${kwfsEsc(p.name)}"></div></div>
+            <div class="kwshop-store" style="margin-top:16px">
+              <div class="kwshop-store-logo">K</div>
+              <div><div class="kwshop-store-name">Kosher Shop</div><div class="kwshop-store-sub">Sold by Kosher Shop</div></div>
+            </div>
+            <h1 class="kwshop-title">${kwfsEsc(p.name)}</h1>
+            <div class="kwshop-price" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>$10.00</span><span class="kwap-cb">+$0.20 cashback</span></div>
+            <p class="kwshop-desc">${kwfsEsc(p.desc)}</p>
+            <div class="kwshop-box">
+              <div class="kwshop-qtyrow"><span class="kwshop-qtylabel">Qty</span><span class="kwshop-qtyctrl"><button type="button" class="kwshop-qtybtn" onclick="kwBabyQtyChange(-1)" aria-label="Decrease quantity">−</button><span class="kwshop-qtyval" id="kwBabyQtyVal">1</span><button type="button" class="kwshop-qtybtn" onclick="kwBabyQtyChange(1)" aria-label="Increase quantity">+</button></span></div>
+              <div class="kwshop-row"><span>Item</span><span id="kwBabyItemPrice">$10.00</span></div>
+              <div class="kwshop-row"><span>Delivery</span><span>Calculated at checkout</span></div>
+              <div class="kwshop-row"><span>Tax</span><span>At checkout</span></div>
+              <div class="kwshop-divider"></div>
+              <div class="kwshop-total"><span>Total</span><span id="kwBabyTotal">$10.00</span></div>
+              <div class="kwap-cashline"><span>Cashback Earned</span><b id="kwBabyCash">+$0.20</b></div>
+              <p class="kwap-cashcap">Credited to your KosherWeb Wallet after order confirmation.</p>
+              <div class="kwshop-totalnote">(before tax &amp; shipping)</div>
+              <a class="kwshop-buy" href="${kwfsEsc(p.url)}" target="_blank" rel="noopener">Buy Direct &amp; Checkout</a>
+              <a class="kwshop-call" href="tel:+18455550190">&#9742; Call to Order: (845) 555-0190</a>
+              <div class="kwshop-secure">🔒 Secure checkout · Sold by Kosher Shop</div>
+            </div>
+            <div class="kwshop-details" id="kwBabyDetails">
+              <button type="button" class="kwshop-details-head" onclick="document.getElementById('kwBabyDetails').classList.toggle('open')">Product Details <span class="chev">▾</span></button>
+              <div class="kwshop-details-body">
+                <div class="kwshop-drow"><span>Section</span><span>Baby &amp; Gear${cat ? ' · ' + kwfsEsc(cat.name) : ''}</span></div>
+                <div class="kwshop-drow"><span>Sold by</span><span>Kosher Shop</span></div>
+                <div class="kwshop-drow"><span>Listed price</span><span>$10.00 (before tax &amp; shipping)</span></div>
+                <div class="kwshop-drow"><span>View item</span><span><a href="${kwfsEsc(p.url)}" target="_blank" rel="noopener">Open →</a></span></div>
+              </div>
+            </div>`;
+    }
+    function kwBabyOpenCat(key) {
+      const cat = kwBabyCat(key);
+      const root = document.getElementById('kwfsViewRoot');
+      if (!cat || !root) return;
+      const list = kwBabyList(cat);
+      kwBabyState = { cat: key, list: list, idx: list.length ? list[0] : -1, qty: 1 };
+      root.innerHTML = `
+        <div class="kwbaby-wrap">
+          <button type="button" class="kwshop-back" onclick="kwBabyOpen()">${KWFS_BACK_SVG}<span>Back to Baby &amp; Gear</span></button>
+          <div class="kwbaby-titlerow"><h2 class="kwbaby-title" style="font-size:26px">${kwfsEsc(cat.name)}</h2><span class="kwbaby-pill">Kosher Shop</span></div>
+          <div class="kwshop-split">
+            <div class="kwfs-items-grid kwshop-grid" id="kwBabyGrid">${list.map(kwBabyProdCardHtml).join('')}</div>
+            <aside class="kwshop-panel" id="kwBabyPanel">${kwBabyState.idx >= 0 ? kwBabyDetailHtml(kwBabyState.idx) : ''}</aside>
+          </div>
+        </div>`;
+      kwBabyShowStarcat();
+      document.body.classList.add('kw-nodock');
+    }
+    function kwBabySelect(idx) {
+      kwBabyState.idx = idx; kwBabyState.qty = 1;
+      const panel = document.getElementById('kwBabyPanel');
+      if (panel) {
+        panel.innerHTML = kwBabyDetailHtml(idx);
+        try { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* scroll is cosmetic */ }
+      }
+      document.querySelectorAll('[data-kwbaby-card]').forEach(c => c.classList.toggle('active', Number(c.getAttribute('data-kwbaby-card')) === idx));
+    }
+    function kwBabyQtyChange(d) {
+      kwBabyState.qty = Math.max(1, (kwBabyState.qty || 1) + d);
+      const total = '$' + (10 * kwBabyState.qty).toFixed(2);
+      const q = document.getElementById('kwBabyQtyVal');
+      if (q) q.textContent = kwBabyState.qty;
+      const ip = document.getElementById('kwBabyItemPrice');
+      if (ip) ip.textContent = total;
+      const tp = document.getElementById('kwBabyTotal');
+      if (tp) tp.textContent = total;
+      const cb = document.getElementById('kwBabyCash');
+      if (cb) cb.textContent = '+$' + (10 * kwBabyState.qty * 0.02).toFixed(2);
+    }
+
+    // ---------------------------------------------------------
     // STAR SECTION — VENDOR PANEL & ISOLATED DEMO BAG
     // ---------------------------------------------------------
     function kwfsOfferings(catKey, idx) {
@@ -10819,7 +11025,8 @@ updateCaret();
   function o5RouteCat(c) {
     if (c === 'Cookies & Bakery' || c === 'Bakery & Food') { try { openCookieShop(); } catch (e) {} }
     else if (c === 'Catering') o5OpenDir([/catering/i, /bakery/i, /food/i]);
-    else if (c === 'Baby & Strollers' || c === 'Car Leases') window.open('https://webflowal.github.io/kosher-web-sections-preview/', '_blank', 'noopener');
+    else if (c === 'Baby & Strollers') kwBabyOpen();
+    else if (c === 'Car Leases') window.open('https://webflowal.github.io/kosher-web-sections-preview/', '_blank', 'noopener');
     else if (c === 'Exercise Equipment') kwfsOpenShopSection('exercise');
     else if (c === 'Music') kwMuOpen();
     else if (c === 'Appliances') kwApOpen();
@@ -10830,7 +11037,8 @@ updateCaret();
     o5Spin(520);
     if (k === 'cookies') { try { openCookieShop(); } catch (e) {} }
     else if (k === 'catering') o5HeroCatering();
-    else if (k === 'car' || k === 'baby') window.open('https://webflowal.github.io/kosher-web-sections-preview/', '_blank', 'noopener');
+    else if (k === 'car') window.open('https://webflowal.github.io/kosher-web-sections-preview/', '_blank', 'noopener');
+    else if (k === 'baby') kwBabyOpen();
     else if (k === 'exercise') kwfsOpenShopSection('exercise');
     else if (k === 'music') kwMuOpen();
     else if (k === 'appliances') kwApOpen();
@@ -10850,7 +11058,7 @@ updateCaret();
   var O5_GRID = [
     { t: 'Bakery & Food', s: 'Open Selection', icon: 'bakery', act: function () { o5RouteCat('Bakery & Food'); } },
     { t: 'Catering', s: 'Open Selection', icon: 'gifts', act: function () { o5RouteCat('Catering'); } },
-    { t: 'Baby & Strollers', s: 'Shop Baby Gear', icon: 'clothing', ext: true, act: function () { o5RouteCat('Baby & Strollers'); } },
+    { t: 'Baby & Strollers', s: 'Shop Baby Gear', icon: 'clothing', act: function () { o5RouteCat('Baby & Strollers'); } },
     { t: 'Car Leases', s: 'Browse Leases', icon: 'car', ext: true, act: function () { o5RouteCat('Car Leases'); } },
     { t: 'Exercise Equipment', s: 'Open Selection', icon: 'exercise', act: function () { o5RouteCat('Exercise Equipment'); } },
     { t: 'Music', s: 'Gear, Studios & Live Events', icon: 'music', act: function () { o5RouteCat('Music'); } },
