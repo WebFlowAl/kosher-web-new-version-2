@@ -100,7 +100,10 @@
        pinwheel floats directly on #ffffff, no box, tile, card or backdrop.
        Part 1b: SMOOTH crossfade between the two pinwheel states (owner:
        "smoothie... like smooth" — no flashing, no hard cuts) inside the
-       2s window, then a 550ms dissolve. */
+       2s window, then a 550ms dissolve.
+       Part 1c: even MORE fluid (owner: "more fluid... 100%") — 1000ms
+       ease-in-out (sine-like) dissolves whose turnaround overlaps, so the
+       logo breathes between the two color states with no hold or step. */
     #entry-overlay {
       position: fixed;
       inset: 0;
@@ -128,7 +131,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 1000ms ease-in-out;
     }
 
     #entry-overlay.leaving {
@@ -2172,7 +2175,8 @@
     .kw-drawer.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
     .kw-drawer-caret { position: absolute; top: -5px; right: 24px; width: 12px; height: 12px; background: rgba(255,255,255,.9); transform: rotate(45deg); border-radius: 2px; }
     .kw-drawer-signin { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; background: #ffffff; border: 1px solid rgba(15,23,42,.12); border-radius: 9999px; padding: 10px 14px; font-size: 14px; font-weight: 600; color: #1f2937; cursor: pointer; font-family: inherit; }
-    .kw-drawer-signin svg { width: 18px; height: 18px; flex: none; }
+    .kw-drawer-signin svg, .kw-drawer-signin img { width: 18px; height: 18px; flex: none; }
+    .kw-drawer-signin img { border-radius: 50%; object-fit: cover; }
     .kw-drawer-points { margin-top: 12px; background: rgba(248,250,252,.85); border-radius: 14px; padding: 12px 14px; }
     .kw-drawer-points-title { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
     .kw-drawer-prow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 13px; color: #475569; padding: 2.5px 0; }
@@ -2251,7 +2255,7 @@
   <aside id="kwDrawer" class="kw-drawer" aria-hidden="true" aria-label="Menu">
     <span class="kw-drawer-caret" aria-hidden="true"></span>
     <button type="button" class="kw-drawer-signin" onclick="kwDrawerSignIn()">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+      <img src="assets/dock-g.jpg" alt="" aria-hidden="true">
       Sign in with Google
     </button>
     <div class="kw-drawer-points">
@@ -2277,12 +2281,7 @@
   <div id="tabletGoogleNotif" class="hidden fixed top-16 right-4 sm:right-8 z-40 w-80 glass-card rounded-3xl p-4 shadow-2xl border border-white">
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center shrink-0">
-        <svg class="w-5 h-5" viewBox="0 0 24 24">
-          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-        </svg>
+        <img class="w-5 h-5 rounded-full object-cover" src="assets/dock-g.jpg" alt="">
       </div>
       <div class="flex-1 min-w-0">
         <p class="text-xs font-bold text-slate-900">Sign in with Google</p>
@@ -3911,11 +3910,13 @@
       const logoWrap = document.getElementById('entry-logo-wrap');
       const aura = document.getElementById('ambientAura');
 
-      // Part 1b splash: SMOOTH crossfade between the owner's two glass
-      // pinwheel states — A -> B over 800ms, brief hold, B -> A over
-      // 800ms, all inside the 2s window. The CSS transition on
-      // .kw-splash-img (800ms, cubic-bezier(0.22, 1, 0.36, 1)) does the
-      // easing — no steps(), no instant flips, no flashing. Then the
+      // Part 1c splash: CONTINUOUS fluid dissolve between the owner's
+      // two glass pinwheel states — A -> B over 1000ms ease-in-out,
+      // then B -> A over 1000ms ease-in-out starting at 1000ms, so the
+      // turnaround overlaps the tail of the first dissolve: one logo
+      // breathing between colors, no hold, no step, no steps(), no
+      // instant flips, all inside the 2s window. The CSS transition on
+      // .kw-splash-img (1000ms ease-in-out) does the easing. Then the
       // existing 550ms overlay dissolve below, unchanged.
       const kwImgA = document.getElementById('kwSplashA');
       const kwImgB = document.getElementById('kwSplashB');
@@ -3923,8 +3924,9 @@
         if (kwImgA) kwImgA.style.opacity = showB ? '0' : '1';
         if (kwImgB) kwImgB.style.opacity = showB ? '1' : '0';
       };
-      setTimeout(() => kwShowB(true), 100);   // A -> B crossfade: ~100ms -> ~900ms
-      setTimeout(() => kwShowB(false), 1100); // B -> A crossfade: ~1100ms -> ~1900ms
+      setTimeout(() => kwShowB(true), 50);    // A -> B dissolve: ~50ms -> ~1050ms
+      setTimeout(() => kwShowB(false), 1000); // B -> A dissolve: ~1000ms -> ~2000ms — starts while the
+                                              // first dissolve settles, so motion never holds or steps
 
       setTimeout(() => {
         overlay.classList.add('leaving');
