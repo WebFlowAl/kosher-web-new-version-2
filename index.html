@@ -1088,6 +1088,36 @@
     /* Baby product grid — clean cards: photo, 1-line name, slate price */
     .kwbaby-pname { font-size: 14.5px; font-weight: 600; color: #1F2937; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
     .kwbaby-pprice { font-size: 16px; font-weight: 700; color: #475569; margin-top: 3px; }
+    /* =========================================================
+       CAR LEASES — light split view (owner picture, 2026-12-21):
+       clean car grid + detail panel; phone = grid first, a tap
+       opens the detail full-screen. Locked light, no dividers.
+       ========================================================= */
+    .kwcar-title { font-size: 30px; font-weight: 800; color: #111827; letter-spacing: -0.02em; line-height: 1.1; }
+    .kwcar-sub { font-size: 14px; color: #64748b; margin-top: 3px; }
+    .kwcar-split { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 22px; align-items: start; margin-top: 14px; }
+    .kwcar-panel { position: sticky; top: 14px; background: #fff; border: 1px solid rgba(226,232,240,0.95); border-radius: 22px; padding: 18px; box-shadow: 0 10px 26px rgba(15,23,42,0.07); }
+    .kwcar-panel-static { background: #fff; border: 1px solid rgba(226,232,240,0.95); border-radius: 22px; padding: 18px; box-shadow: 0 10px 26px rgba(15,23,42,0.07); margin-top: 14px; }
+    @media (max-width: 720px) {
+      .kwcar-split { grid-template-columns: minmax(0,1fr); }
+      .kwcar-split .kwcar-panel { display: none; }
+    }
+    .kwcar-pname { font-size: 14.5px; font-weight: 600; color: #1F2937; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .kwcar-pprice { font-size: 16px; font-weight: 700; color: #475569; margin-top: 3px; }
+    .kwcar-pprice small { font-size: 12px; font-weight: 600; color: #94a3b8; }
+    .kwcar-mainimg { background: #fbfcfe; border-radius: 16px; overflow: hidden; }
+    .kwcar-mainimg img { width: 100%; display: block; }
+    .kwcar-name { font-size: 24px; font-weight: 800; color: #111827; letter-spacing: -0.01em; margin-top: 16px; line-height: 1.2; }
+    .kwcar-price { font-size: 30px; font-weight: 800; color: #0f172a; margin-top: 5px; }
+    .kwcar-price small { font-size: 15px; font-weight: 600; color: #64748b; }
+    .kwcar-broker { font-size: 13.5px; color: #64748b; margin-top: 5px; }
+    .kwcar-rows { margin-top: 14px; }
+    .kwcar-row { display: flex; justify-content: space-between; gap: 16px; font-size: 14.5px; padding: 7px 0; color: #334155; }
+    .kwcar-row span:first-child { color: #64748b; }
+    .kwcar-row span:last-child { font-weight: 600; text-align: right; }
+    .kwcar-quote { margin-top: 16px; }
+    .kwcar-note { font-size: 12.5px; color: #64748b; text-align: center; margin-top: 10px; }
+    .kwcar-note:empty { margin-top: 0; }
     .kwshop-call { display: block; width: 100%; text-align: center; background: #f8fafc; color: #0f172a; font-size: 15px; font-weight: 700; padding: 13px 16px; border: 1px solid rgba(15,23,42,0.14); border-radius: 12px; text-decoration: none; margin-top: 10px; }
     .kwshop-call:hover { background: #eef2f7; }
     .kwshop-secure { font-size: 12.5px; color: #64748b; text-align: center; margin-top: 12px; }
@@ -9554,6 +9584,108 @@ const KW_TOOLS = {
     }
 
     // ---------------------------------------------------------
+    // CAR LEASES — light split view built to the owner's
+    // picture (2026-12-21): "Car Leases" title + "78 Deals
+    // Available", clean grid (photo, model, $/mo) + detail
+    // panel (big photo, price, broker line, lease rows,
+    // green Get Online Quote — front-end only, honest note
+    // on tap — and the Call button). The six cars and prices
+    // are the picture's sample set, owner-confirmed for this
+    // preview; real broker deals replace them before the
+    // full launch. Photos cropped from the owner's picture.
+    // ---------------------------------------------------------
+    const KWCAR_CARS = [
+      { name: 'Toyota Sienna XLE', price: 539, img: 'assets/cars/sienna.jpg', big: 'assets/cars/sienna-big.jpg' },
+      { name: 'Honda Odyssey EX-L', price: 519, img: 'assets/cars/odyssey.jpg' },
+      { name: 'Toyota Highlander XLE', price: 459, img: 'assets/cars/highlander.jpg' },
+      { name: 'Honda Pilot Sport', price: 489, img: 'assets/cars/pilot.jpg' },
+      { name: 'Chevrolet Traverse LT', price: 429, img: 'assets/cars/traverse.jpg' },
+      { name: 'Kia Carnival EX', price: 479, img: 'assets/cars/carnival.jpg' }
+    ];
+    let kwCarState = { sel: 0, phoneDetail: false };
+    let kwCarBackPatched = false;
+
+    function kwCarShowStarcat() {
+      switchMainView('starcat');
+      document.body.classList.add('kwfs-tint');
+      document.body.style.setProperty('--kwfs-tint', '#EAF3FC');
+      try { document.getElementById('view-starcat').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* scroll is cosmetic */ }
+    }
+    function kwCarCardHtml(car, idx) {
+      return `
+          <article class="kwfs-item${kwCarState.sel === idx ? ' active' : ''}" data-kwcar-card="${idx}" role="button" tabindex="0" aria-label="${kwfsEsc(car.name)}" onclick="kwCarSelect(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kwCarSelect(${idx});}">
+            <div class="kwfs-item-imgwrap"><img class="kwfs-item-img" src="${kwfsEsc(car.img)}" alt="${kwfsEsc(car.name)}" loading="lazy"></div>
+            <h4 class="kwcar-pname">${kwfsEsc(car.name)}</h4>
+            <p class="kwcar-pprice">$${car.price}<small>/mo</small></p>
+          </article>`;
+    }
+    function kwCarDetailHtml(idx) {
+      const car = KWCAR_CARS[idx];
+      if (!car) return '';
+      return `
+            <div class="kwcar-mainimg"><img src="${kwfsEsc(car.big || car.img)}" alt="${kwfsEsc(car.name)}"></div>
+            <h3 class="kwcar-name">${kwfsEsc(car.name)}</h3>
+            <div class="kwcar-price">$${car.price} <small>/ mo</small></div>
+            <p class="kwcar-broker">Plaza Auto Leasing &middot; Verified Partner</p>
+            <div class="kwcar-rows">
+              <div class="kwcar-row"><span>Lease Terms:</span><span>36 Months</span></div>
+              <div class="kwcar-row"><span>Due at Signing:</span><span>$2,990</span></div>
+              <div class="kwcar-row"><span>Annual Mileage:</span><span>10,000 mi/yr</span></div>
+            </div>
+            <button type="button" class="kwshop-buy kwcar-quote" style="border:none;cursor:pointer;font-family:inherit" onclick="kwCarQuoteNote()">Get Online Quote</button>
+            <p class="kwcar-note" id="kwCarQuoteNote"></p>
+            <a class="kwshop-call" href="tel:+18455550190">&#128222; Call (845) 555-0190</a>`;
+    }
+    function kwCarOpen() {
+      const root = document.getElementById('kwfsViewRoot');
+      if (!root) return;
+      kwCarState.phoneDetail = false;
+      root.innerHTML = `
+        <button type="button" class="kwshop-back" onclick="switchMainView('home5')">${KWFS_BACK_SVG}<span>Back to Home</span></button>
+        <h2 class="kwcar-title">Car Leases</h2>
+        <p class="kwcar-sub">78 Deals Available</p>
+        <div class="kwcar-split">
+          <div class="kwfs-items-grid kwshop-grid" id="kwCarGrid" style="margin-top:0">${KWCAR_CARS.map(kwCarCardHtml).join('')}</div>
+          <aside class="kwcar-panel" id="kwCarPanel">${kwCarDetailHtml(kwCarState.sel)}</aside>
+        </div>`;
+      kwCarShowStarcat();
+      document.body.classList.add('kw-nodock');
+    }
+    function kwCarSelect(idx) {
+      if (!KWCAR_CARS[idx]) return;
+      kwCarState.sel = idx;
+      document.querySelectorAll('[data-kwcar-card]').forEach(c => c.classList.toggle('active', Number(c.getAttribute('data-kwcar-card')) === idx));
+      if (window.matchMedia && window.matchMedia('(max-width: 720px)').matches) { kwCarOpenDetail(); return; }
+      const panel = document.getElementById('kwCarPanel');
+      if (panel) { panel.innerHTML = kwCarDetailHtml(idx); try { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* scroll is cosmetic */ } }
+    }
+    function kwCarOpenDetail() {
+      const root = document.getElementById('kwfsViewRoot');
+      if (!root) return;
+      kwCarState.phoneDetail = true;
+      kwCarPatchBack();
+      root.innerHTML = `
+        <button type="button" class="kwshop-back" onclick="kwCarOpen()">${KWFS_BACK_SVG}<span>Back to Car Leases</span></button>
+        <div class="kwcar-panel-static">${kwCarDetailHtml(kwCarState.sel)}</div>`;
+      kwCarShowStarcat();
+      document.body.classList.add('kw-nodock');
+    }
+    function kwCarPatchBack() {
+      if (kwCarBackPatched || typeof window.kwTopBack !== 'function') return;
+      kwCarBackPatched = true;
+      const orig = window.kwTopBack;
+      window.kwTopBack = function () {
+        const sc = document.getElementById('view-starcat');
+        if (kwCarState.phoneDetail && sc && !sc.classList.contains('hidden')) { kwCarOpen(); return; }
+        orig();
+      };
+    }
+    function kwCarQuoteNote() {
+      const el = document.getElementById('kwCarQuoteNote');
+      if (el) el.textContent = 'Coming with the full launch.';
+    }
+
+    // ---------------------------------------------------------
     // STAR SECTION — VENDOR PANEL & ISOLATED DEMO BAG
     // ---------------------------------------------------------
     function kwfsOfferings(catKey, idx) {
@@ -11026,7 +11158,7 @@ updateCaret();
     if (c === 'Cookies & Bakery' || c === 'Bakery & Food') { try { openCookieShop(); } catch (e) {} }
     else if (c === 'Catering') o5OpenDir([/catering/i, /bakery/i, /food/i]);
     else if (c === 'Baby & Strollers') kwBabyOpen();
-    else if (c === 'Car Leases') window.open('https://webflowal.github.io/kosher-web-sections-preview/', '_blank', 'noopener');
+    else if (c === 'Car Leases') kwCarOpen();
     else if (c === 'Exercise Equipment') kwfsOpenShopSection('exercise');
     else if (c === 'Music') kwMuOpen();
     else if (c === 'Appliances') kwApOpen();
@@ -11037,7 +11169,7 @@ updateCaret();
     o5Spin(520);
     if (k === 'cookies') { try { openCookieShop(); } catch (e) {} }
     else if (k === 'catering') o5HeroCatering();
-    else if (k === 'car') window.open('https://webflowal.github.io/kosher-web-sections-preview/', '_blank', 'noopener');
+    else if (k === 'car') kwCarOpen();
     else if (k === 'baby') kwBabyOpen();
     else if (k === 'exercise') kwfsOpenShopSection('exercise');
     else if (k === 'music') kwMuOpen();
@@ -11059,7 +11191,7 @@ updateCaret();
     { t: 'Bakery & Food', s: 'Open Selection', icon: 'bakery', act: function () { o5RouteCat('Bakery & Food'); } },
     { t: 'Catering', s: 'Open Selection', icon: 'gifts', act: function () { o5RouteCat('Catering'); } },
     { t: 'Baby & Strollers', s: 'Shop Baby Gear', icon: 'clothing', act: function () { o5RouteCat('Baby & Strollers'); } },
-    { t: 'Car Leases', s: 'Browse Leases', icon: 'car', ext: true, act: function () { o5RouteCat('Car Leases'); } },
+    { t: 'Car Leases', s: 'Browse Leases', icon: 'car', act: function () { o5RouteCat('Car Leases'); } },
     { t: 'Exercise Equipment', s: 'Open Selection', icon: 'exercise', act: function () { o5RouteCat('Exercise Equipment'); } },
     { t: 'Music', s: 'Gear, Studios & Live Events', icon: 'music', act: function () { o5RouteCat('Music'); } },
     { t: 'ס Websites', s: 'Directory & Stores', icon: 'websites', act: function () { o5RouteCat('ס Websites'); } }
